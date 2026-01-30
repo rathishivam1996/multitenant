@@ -1,0 +1,46 @@
+spring:
+  jpa:
+    hibernate:
+      ddl-auto: update # Use 'update' or 'none' for production schema management
+    properties:
+      hibernate:
+        format_sql: false # Disable SQL formatting in prod logs for performance
+        show_sql: false # Disable showing SQL in prod logs for performance
+        generate_statistics: false # Disable statistics in prod for performance
+        # Enable second-level cache (if you are using it, e.g., with Infinispan, Ehcache, etc.)
+        # cache:
+        #   use_second_level_cache: true
+        #   region.factory_class: org.hibernate.cache.jcache.JCacheRegionFactory
+        #   provider_class: org.ehcache.jsr107.EhcacheCachingProvider # Example: Ehcache
+  datasource:
+    url: jdbc:postgresql://your-prod-db-host:5432/your-prod-db # **REPLACE WITH YOUR PROD DB URL**
+    driver-class-name: org.postgresql.Driver # **REPLACE IF USING A DIFFERENT DB**
+    username: your_prod_db_user # **REPLACE WITH PROD DB USERNAME**
+    password: your_prod_db_password # **REPLACE WITH PROD DB PASSWORD**
+    hikari: # HikariCP connection pool (default in Spring Boot) - tune for prod
+      maximum-pool-size: 20 # Example: Adjust pool size as needed
+      minimum-idle: 5
+      connection-timeout: 30000 # 30 seconds
+      idle-timeout: 600000 # 10 minutes
+      max-lifetime: 1800000 # 30 minutes
+  logging:
+    config: classpath:logback-spring-prod.xml # Use essential prod logging config (logback-spring-prod.xml)
+    level:
+      org.hibernate.SQL: WARN # Example: Keep SQL logging at WARN in prod for errors only
+      org.hibernate.type.descriptor.sql.BasicBinder: INFO # Example: Parameter logging at INFO in files (if needed)
+      org.springframework.data.jpa: INFO # Example: Spring Data JPA logging at INFO in files (if needed)
+      root: INFO # Root logging level in prod
+  server:
+    port: 8080 # Or your desired production port
+    # Undertow tuning (if using Undertow as web server, tune as needed)
+    # undertow:
+    #   io-threads: 4
+    #   worker-threads: 16
+    #   buffer-size: 1024
+    #   buffers-per-region: 10
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health, info, tenant-connections

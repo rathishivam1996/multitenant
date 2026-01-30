@@ -1,0 +1,66 @@
+spring:
+  application:
+    name: startup-publisher
+    instance:
+      id: ${random.value}
+  datasource:
+    url: jdbc:h2:mem:admin_db;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: password
+    initialization-mode: embedded
+
+  jpa:
+    #defer-datasource-initialization: true
+    database-platform: org.hibernate.dialect.H2Dialect
+    hibernate:
+      ddl-auto: create-drop
+    properties:
+      hibernate:
+        format_sql: true
+        show_sql: true
+        generate_statistics: true
+
+  sql:
+    init:
+      mode: always
+      platform: h2
+      schema-locations: classpath:db/h2/schema.sql
+      data-locations: classpath:db/h2/data.sql
+
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+
+  redis:
+    host: 172.29.57.241
+    port: 6379
+    password: P@$$w0rd##2143
+    username: default
+    ssl: true
+    database: 0
+    timeout: 5000ms
+    lettuce:
+      pool:
+        max-active: 20
+        max-idle: 15
+        min-idle: 5
+        max-wait: 10000ms
+  cache:
+    type: redis
+    redis:
+      time-to-live: 600000   # Cache entries live for 10 minutes
+      cache-null-values: false
+
+  devtools:
+    restart:
+      enabled: true
+
+  logging:
+    config: classpath:logback-dev.xml
+
+startup:
+  message:
+    timeout: 60000
+

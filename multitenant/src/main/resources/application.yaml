@@ -1,0 +1,43 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: multitenant
+  profiles:
+    active: dev
+  datasource:
+    url: 'jdbc:postgresql://localhost:5432/shivam_dev'
+    driver-class-name: org.postgresql.Driver
+    username: postgres
+    password: Tant@n29
+  jpa:
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+    hibernate:
+      ddl-auto: none
+
+tenants:
+  tenant1:
+    datasource:
+      url: jdbc:postgresql://172.29.57.81:5432/ePay_Dev
+      driver-class-name: org.postgresql.Driver
+      username: DEV_APP
+      password: Devapp123
+  tenant2:
+    datasource:
+      url: jdbc:postgresql://172.29.57.81:5432/ePay_SIT
+      driver-class-name: org.postgresql.Driver
+      username: DEV_APP
+      password: Devapp123
+
+management:
+  endpoint:
+    env:
+      post:
+        enabled: true
+  endpoints:
+    web:
+      exposure:
+        include: health,info,tenants

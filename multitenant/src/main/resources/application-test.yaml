@@ -1,0 +1,14 @@
+spring:
+  jpa:
+    hibernate:
+      ddl-auto: validate 
+    properties:
+      hibernate:
+        generate_statistics: true 
+  datasource:
+    url: jdbc:postgresql://172.29.57.81:5432/ePay_SIT
+    driver-class-name: org.postgresql.Driver
+    username: DEV_APP
+    password: Devapp123
+  logging:
+    config: classpath:logback-dev.xml

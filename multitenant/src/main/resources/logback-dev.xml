@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+    <include resource="org/springframework/boot/logging/logback/defaults.xml" />
+
+    <property name="LOG_PATTERN"
+        value="%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n" />
+
+    <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder>
+            <pattern>${LOG_PATTERN}</pattern>
+        </encoder>
+    </appender>
+
+    <appender name="FILE_APPENDER" class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+            <fileNamePattern>logs/info/%d{yyyy-MM-dd}.log</fileNamePattern>
+            <maxHistory>7</maxHistory>
+        </rollingPolicy>
+        <encoder>
+            <pattern>${LOG_PATTERN}</pattern>
+        </encoder>
+    </appender>
+
+    <appender name="ERROR_FILE_APPENDER" class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+            <fileNamePattern>logs/error/%d{yyyy-MM-dd}.log</fileNamePattern>
+            <maxHistory>7</maxHistory>
+        </rollingPolicy>
+        <encoder>
+            <pattern>${LOG_PATTERN}</pattern>
+        </encoder>
+    </appender>
+
+    <logger name="org.hibernate.SQL" level="debug" additivity="false">
+        <appender-ref ref="CONSOLE" />
+        <appender-ref ref="FILE_APPENDER" />
+    </logger>
+
+    <logger name="org.hibernate.orm.jdbc.bind" level="trace" additivity="false">
+        <appender-ref ref="CONSOLE" />
+        <appender-ref ref="FILE_APPENDER" />
+    </logger>
+
+    <logger name="org.hibernate.stat" level="debug" additivity="false">
+        <appender-ref ref="CONSOLE" />
+        <appender-ref ref="FILE_APPENDER" />
+    </logger>
+
+    <logger name="org.hibernate.SQL_SLOW" level="info" additivity="false">
+        <appender-ref ref="CONSOLE" />
+        <appender-ref ref="FILE_APPENDER" />
+    </logger>
+
+    <logger name="org.hibernate.cache" level="debug" additivity="false">
+        <appender-ref ref="CONSOLE" />
+        <appender-ref ref="FILE_APPENDER" />
+    </logger>
+
+    <logger name="org.springframework.transaction.interceptor" level="debug" additivity="false">
+        <appender-ref ref="CONSOLE" />
+        <appender-ref ref="FILE_APPENDER" />
+    </logger>
+
+    <logger name="org.hibernate.event.internal.DefaultLoadEventListener" level="trace"
+        additivity="false">
+        <appender-ref ref="CONSOLE" />
+        <appender-ref ref="FILE_APPENDER" />
+    </logger>
+    <logger name="org.hibernate.event.internal.DefaultPersistEventListener" level="trace"
+        additivity="false">
+        <appender-ref ref="CONSOLE" />
+        <appender-ref ref="FILE_APPENDER" />
+    </logger>
+    <logger name="org.hibernate.event.internal.DefaultMergeEventListener" level="trace"
+        additivity="false">
+        <appender-ref ref="CONSOLE" />
+        <appender-ref ref="FILE_APPENDER" />
+    </logger>
+    <logger name="org.hibernate.event.internal.DefaultDeleteEventListener" level="trace"
+        additivity="false">
+        <appender-ref ref="CONSOLE" />
+        <appender-ref ref="FILE_APPENDER" />
+    </logger>
+
+    <logger name="org.hibernate.tool.schema.internal.SchemaCreatorImpl" level="debug"
+        additivity="false">
+        <appender-ref ref="CONSOLE" />
+        <appender-ref ref="FILE_APPENDER" />
+    </logger>
+
+    <logger name="org.hibernate.hql.internal.ast.QueryTranslatorImpl" level="debug"
+        additivity="false">
+        <appender-ref ref="CONSOLE" />
+        <appender-ref ref="FILE_APPENDER" />
+    </logger>
+
+    <logger name="org.springframework.data.jpa" level="debug" additivity="false">
+        <appender-ref ref="CONSOLE" />
+        <appender-ref ref="FILE_APPENDER" />
+    </logger>
+
+    <logger name="javax.sql.DataSource.init" level="debug" additivity="false">
+        <appender-ref ref="CONSOLE" />
+        <appender-ref ref="FILE_APPENDER" />
+    </logger>
+
+    <root level="trace">
+        <appender-ref ref="CONSOLE" />
+        <appender-ref ref="FILE_APPENDER" />
+    </root>
+
+</configuration>

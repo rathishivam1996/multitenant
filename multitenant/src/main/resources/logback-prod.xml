@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE xml>
+<configuration>
+    <include resource="org/springframework/boot/logging/logback/defaults.xml" />
+
+    <property name="LOG_PATTERN"
+        value="%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n" />
+
+    <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder>
+            <pattern>${LOG_PATTERN}</pattern>
+        </encoder>
+    </appender>
+
+    <appender name="FILE_APPENDER" class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+            <fileNamePattern>logs/info/%d{yyyy-MM-dd}.log</fileNamePattern>
+            <maxHistory>7</maxHistory>
+        </rollingPolicy>
+        <encoder>
+            <pattern>${LOG_PATTERN}</pattern>
+        </encoder>
+    </appender>
+
+    <appender name="ERROR_FILE_APPENDER" class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+            <fileNamePattern>logs/error/%d{yyyy-MM-dd}.log</fileNamePattern>
+            <maxHistory>7</maxHistory>
+        </rollingPolicy>
+        <encoder>
+            <pattern>${LOG_PATTERN}</pattern>
+        </encoder>
+    </appender>
+
+    <root level="INFO"> <!--**
+        ROOT LEVEL - INFO ** -->
+        <appender-ref ref="CONSOLE" />
+        <appender-ref ref="FILE_APPENDER" />
+    </root>
+
+    <logger name="org.hibernate.SQL" level="WARN" additivity="false"> <!---**
+        WARN SQL (Errors/Potential Issues) ** -->
+        <appender-ref ref="CONSOLE" />
+        <appender-ref ref="FILE_APPENDER" />
+    </logger>
+
+    <!---
+    ** INFO Parameters (Important context, but not TRACE) **  -->
+    <logger name="org.hibernate.type.descriptor.sql.BasicBinder" level="INFO" additivity="false">
+        <appender-ref ref="CONSOLE" />
+        <appender-ref ref="FILE_APPENDER" /> <!--**
+        LOG TO FILE ONLY - REDUCED CONSOLE VERBOSITY ** -->
+    </logger>
+
+    <logger name="org.hibernate.stat" level="INFO" additivity="false"> <!--**
+        INFO Statistics (Summary Stats) ** -->
+        <appender-ref ref="CONSOLE" />
+        <appender-ref ref="FILE_APPENDER" /> <!--**
+        LOG TO FILE ONLY - REDUCED CONSOLE VERBOSITY ** -->
+    </logger>
+
+    <logger name="org.hibernate.cache" level="WARN" additivity="false"> <!--**
+        WARN Cache Issues ** -->
+        <appender-ref ref="CONSOLE" />
+        <appender-ref ref="FILE_APPENDER" />
+    </logger>
+
+    <logger name="org.springframework.transaction.interceptor" level="INFO" additivity="false"> <!--**
+        INFO Transactions ** -->
+        <appender-ref ref="CONSOLE" />
+        <appender-ref ref="FILE_APPENDER" />
+    </logger>
+
+    <logger name="org.hibernate.event.internal.DefaultLoadEventListener" level="WARN"
+        additivity="false"> <!--**
+        WARN JPA Event Issues -  Errors in lifecycle ** -->
+        <appender-ref ref="CONSOLE" />
+        <appender-ref ref="FILE_APPENDER" />
+    </logger>
+    <logger name="org.hibernate.event.internal.DefaultPersistEventListener" level="WARN"
+        additivity="false">
+        <appender-ref ref="CONSOLE" />
+        <appender-ref ref="FILE_APPENDER" />
+    </logger>
+    <logger name="org.hibernate.event.internal.DefaultMergeEventListener" level="WARN"
+        additivity="false">
+        <appender-ref ref="CONSOLE" />
+        <appender-ref ref="FILE_APPENDER" />
+    </logger>
+    <logger name="org.hibernate.event.internal.DefaultDeleteEventListener" level="WARN"
+        additivity="false">
+        <appender-ref ref="CONSOLE" />
+        <appender-ref ref="FILE_APPENDER" />
+    </logger>
+
+    <logger name="org.hibernate.tool.schema.internal.SchemaCreatorImpl" level="WARN"
+        additivity="false"> <!--**
+        WARN Schema Issues ** -->
+        <appender-ref ref="CONSOLE" />
+        <appender-ref ref="FILE_APPENDER" />
+    </logger>
+
+    <logger name="org.hibernate.hql.internal.ast.QueryTranslatorImpl" level="WARN"
+        additivity="false"> <!--**
+        WARN HQL/JPQL Parsing Issues ** -->
+        <appender-ref ref="CONSOLE" />
+        <appender-ref ref="FILE_APPENDER" />
+    </logger>
+
+    <logger name="org.springframework.data.jpa" level="INFO" additivity="false"> <!--**
+        INFO Spring Data JPA - General Operations ** -->
+        <appender-ref ref="CONSOLE" />
+        <appender-ref ref="FILE_APPENDER" />
+    </logger>
+
+    <logger name="javax.sql.DataSource.init" level="INFO" additivity="false">
+        <!--**
+        INFO Datasource Init ** -->
+        <appender-ref ref="CONSOLE" />
+        <appender-ref ref="FILE_APPENDER" />
+    </logger>
+
+    <root level="info">
+        <appender-ref ref="CONSOLE" />
+        <appender-ref ref="FILE_APPENDER" />
+    </root>
+
+</configuration>
